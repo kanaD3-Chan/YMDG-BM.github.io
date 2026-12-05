@@ -123,6 +123,14 @@ link: https://tookiii.me/
 background: rgba(110, 231, 183, 0.15)
 ```
 
+```component VPCard
+title: 落书
+desc: 落书的博客 · CTF 与嵌入式学习记录
+logo: https://1uoshu.github.io/picx-images-hosting/b_f5be408e6d97a10c32ad14c9b33bcbe6.4jolo2hgow.webp
+link: https://1uoshu.github.io/
+background: rgba(253, 186, 116, 0.15)
+```
+
 </div>
 
 <style>
