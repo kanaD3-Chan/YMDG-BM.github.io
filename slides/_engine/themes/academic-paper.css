@@ -1,0 +1,105 @@
+/* Theme: academic-paper — 浅色学术讲义风（明亮教室投影首选）
+   温润纸感 / 深蓝批注 / 清晰层级，默认主题。 */
+:root {
+  color-scheme: light;
+
+  --bg-page: #e9e4d8;
+  --bg-surface: #fbfaf6;
+  --bg-elevated: #ffffff;
+  --bg-muted: #f2eee5;
+
+  --text-1: #161d24;
+  --text-2: #404b57;
+  --text-3: #687382;
+
+  --accent: #1d4ed8;
+  --accent-2: #0f766e;
+  --accent-soft: rgba(29, 78, 216, 0.09);
+  --accent-2-soft: rgba(15, 118, 110, 0.09);
+
+  --ok: #047857;
+  --ok-soft: rgba(4, 120, 87, 0.11);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.11);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.11);
+
+  --border: rgba(22, 29, 36, 0.14);
+  --border-strong: rgba(22, 29, 36, 0.28);
+
+  --code-bg: #f3efe6;
+  --code-text: #1e293b;
+  --shadow: 0 18px 46px rgba(15, 23, 42, 0.12);
+  --shadow-sm: 0 3px 10px rgba(15, 23, 42, 0.05);
+
+  --font-heading: "Noto Serif SC", "Source Han Serif SC", "STSong", "Songti SC", Georgia, serif;
+  --font-body: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+
+  --focus-ring: rgba(29, 78, 216, 0.32);
+  --viz-bg: #0e1724;
+  --viz-bg-2: #162235;
+  --viz-text: #e8f0fb;
+  --viz-muted: #9fb0c7;
+  --viz-grid: rgba(148, 180, 216, 0.18);
+  --viz-axis: rgba(209, 224, 242, 0.72);
+  --viz-good: #4ade80;
+  --viz-bad: #fb7185;
+  --viz-warn: #fbbf24;
+  --tooltip-bg: #17212e;
+  --tooltip-text: #f8fafc;
+  --seg-bg: #ece7dc;
+  --seg-active: #ffffff;
+  --switch-off: #c9cfd8;
+  --curve: #67a9ff;
+  --curve-2: #45c8b0;
+}
+
+.deck-stage {
+  background-image:
+    linear-gradient(to bottom, rgba(22, 29, 36, 0.018) 1px, transparent 1px),
+    radial-gradient(900px 420px at 8% -8%, rgba(29, 78, 216, 0.045), transparent 64%),
+    radial-gradient(760px 420px at 102% 104%, rgba(15, 118, 110, 0.045), transparent 60%);
+  background-size: 100% 28px, 100% 100%, 100% 100%;
+}
+
+.deck-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 64px rgba(88, 66, 38, 0.05);
+}
+
+.slide {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 26%),
+    var(--bg-surface);
+}
+
+.slide-title {
+  letter-spacing: 0.005em;
+}
+
+.card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 60%),
+    var(--bg-elevated);
+}
+
+table.data-table tbody tr:hover td {
+  background: var(--accent-soft);
+}
+
+.section-pill {
+  box-shadow: inset 0 0 0 1px rgba(29, 78, 216, 0.12);
+}
+
+/* The deck reads as a bound lecture handout */
+.deck-header {
+  background: linear-gradient(180deg, var(--bg-surface), var(--bg-muted));
+}
+
+.deck-footer {
+  background: linear-gradient(0deg, var(--bg-surface), var(--bg-muted));
+}
