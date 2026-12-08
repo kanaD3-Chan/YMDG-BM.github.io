@@ -1,0 +1,122 @@
+/* Theme: minimal-white — 极简纯白画廊风
+   高留白 / 冷静蓝 / 无衬线几何感；适合明亮教室与录屏。 */
+:root {
+  color-scheme: light;
+
+  --bg-page: #eef1f5;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-muted: #f7f9fc;
+
+  --text-1: #0d1526;
+  --text-2: #334155;
+  --text-3: #64748b;
+
+  --accent: #2563eb;
+  --accent-2: #0284c7;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --accent-2-soft: rgba(2, 132, 199, 0.08);
+
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.1);
+  --warn: #d97706;
+  --warn-soft: rgba(217, 119, 6, 0.1);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.1);
+
+  --border: #e3e9f1;
+  --border-strong: #cbd5e1;
+
+  --code-bg: #f4f7fb;
+  --code-text: #0f172a;
+  --shadow: 0 22px 54px rgba(15, 23, 42, 0.09);
+  --shadow-sm: 0 2px 9px rgba(15, 23, 42, 0.045);
+
+  --font-heading: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+
+  --focus-ring: rgba(37, 99, 235, 0.3);
+  --viz-bg: #0b1220;
+  --viz-bg-2: #111c31;
+  --viz-text: #e6eefc;
+  --viz-muted: #97a8c2;
+  --viz-grid: rgba(148, 163, 184, 0.16);
+  --viz-axis: rgba(203, 213, 225, 0.7);
+  --viz-good: #34d399;
+  --viz-bad: #f87171;
+  --viz-warn: #fbbf24;
+  --tooltip-bg: #111827;
+  --tooltip-text: #f8fafc;
+  --seg-bg: #f1f5f9;
+  --seg-active: #ffffff;
+  --switch-off: #cbd5e1;
+  --curve: #3b82f6;
+  --curve-2: #06b6d4;
+}
+
+.deck-stage {
+  background-image:
+    linear-gradient(135deg, rgba(37, 99, 235, 0.035), transparent 38%),
+    radial-gradient(900px 420px at 100% 0%, rgba(2, 132, 199, 0.06), transparent 60%);
+}
+
+.deck-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #2563eb, #06b6d4, #22c55e) 1;
+  opacity: 0.75;
+}
+
+.slide {
+  background: var(--bg-surface);
+}
+
+.slide-eyebrow {
+  letter-spacing: 0.14em;
+}
+
+.slide-eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 34px;
+  height: 2px;
+  margin-left: 9px;
+  vertical-align: middle;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.card {
+  border-color: #e6ecf4;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02), var(--shadow-sm);
+}
+
+.card:hover {
+  border-color: #d4e0ee;
+}
+
+table.data-table {
+  border-color: #e6ecf4;
+}
+
+table.data-table tbody tr:hover td {
+  background: #f8fbff;
+}
+
+.badge {
+  border-color: rgba(37, 99, 235, 0.12);
+}
+
+/* Clean hairline chrome */
+.deck-header,
+.deck-footer {
+  background: #fff;
+}
+
+.deck-brand-dot {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}

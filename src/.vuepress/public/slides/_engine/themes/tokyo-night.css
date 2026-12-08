@@ -1,0 +1,150 @@
+/* Theme: tokyo-night — 深色夜空极客风
+   靛蓝夜空 / 霓虹青紫 / 高对比代码与可视化面板。 */
+:root {
+  color-scheme: dark;
+
+  --bg-page: #10111a;
+  --bg-surface: #1a1b26;
+  --bg-elevated: #24283b;
+  --bg-muted: #1f2335;
+
+  --text-1: #e6ebff;
+  --text-2: #a9b1d6;
+  --text-3: #7c84a3;
+
+  --accent: #7aa2f7;
+  --accent-2: #bb9af7;
+  --accent-soft: rgba(122, 162, 247, 0.16);
+  --accent-2-soft: rgba(187, 154, 247, 0.15);
+
+  --ok: #9ece6a;
+  --ok-soft: rgba(158, 206, 106, 0.15);
+  --warn: #e0af68;
+  --warn-soft: rgba(224, 175, 104, 0.15);
+  --danger: #f7768e;
+  --danger-soft: rgba(247, 118, 142, 0.16);
+
+  --border: rgba(169, 177, 214, 0.17);
+  --border-strong: rgba(169, 177, 214, 0.36);
+
+  --code-bg: #16161e;
+  --code-text: #c0caf5;
+  --shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+
+  --font-heading: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+
+  --focus-ring: rgba(122, 162, 247, 0.44);
+  --viz-bg: #0e0e16;
+  --viz-bg-2: #171826;
+  --viz-text: #e6ebff;
+  --viz-muted: #8b93b8;
+  --viz-grid: rgba(122, 162, 247, 0.16);
+  --viz-axis: rgba(192, 202, 245, 0.72);
+  --viz-good: #9ece6a;
+  --viz-bad: #f7768e;
+  --viz-warn: #e0af68;
+  --tooltip-bg: #0d0e16;
+  --tooltip-text: #e6ebff;
+  --seg-bg: #16161e;
+  --seg-active: #2b3050;
+  --switch-off: #3b4261;
+  --curve: #7aa2f7;
+  --curve-2: #7dcfff;
+}
+
+.deck-stage {
+  background-image:
+    radial-gradient(900px 460px at 12% -12%, rgba(122, 162, 247, 0.16), transparent 62%),
+    radial-gradient(760px 420px at 100% 108%, rgba(187, 154, 247, 0.14), transparent 64%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent 24%);
+}
+
+.deck-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 90px rgba(122, 162, 247, 0.05);
+}
+
+.slide {
+  background:
+    radial-gradient(620px 320px at 88% 112%, rgba(187, 154, 247, 0.06), transparent 65%),
+    var(--bg-surface);
+}
+
+.slide-title {
+  text-shadow: 0 0 28px rgba(122, 162, 247, 0.16);
+}
+
+.card {
+  background:
+    linear-gradient(180deg, rgba(122, 162, 247, 0.05), rgba(122, 162, 247, 0) 46%),
+    var(--bg-elevated);
+  border-color: rgba(169, 177, 214, 0.2);
+}
+
+.card:hover {
+  border-color: rgba(122, 162, 247, 0.42);
+}
+
+.badge {
+  border-color: transparent;
+}
+
+.badge-neutral {
+  border-color: var(--border);
+}
+
+table.data-table {
+  background: var(--bg-elevated);
+}
+
+table.data-table th {
+  background: #1b2033;
+}
+
+table.data-table tbody tr:hover td {
+  background: rgba(122, 162, 247, 0.09);
+}
+
+code {
+  border-color: rgba(122, 162, 247, 0.18);
+}
+
+pre {
+  border-color: rgba(122, 162, 247, 0.2);
+  box-shadow: inset 0 0 24px rgba(122, 162, 247, 0.03);
+}
+
+.callout {
+  border-color: rgba(122, 162, 247, 0.28);
+}
+
+.deck-header,
+.deck-footer {
+  background: linear-gradient(180deg, #1c1e2b, #181925);
+}
+
+.deck-footer {
+  background: linear-gradient(0deg, #1c1e2b, #181925);
+}
+
+.deck-brand-dot {
+  box-shadow: 0 0 12px rgba(122, 162, 247, 0.85);
+}
+
+.kbd {
+  background: #16161e;
+  border-color: #3b4261;
+}
+
+/* Slightly lighter accent in dark mode for tiny text */
+.slide-eyebrow,
+.step-num,
+.overview-card-num {
+  color: #8fb4ff;
+}

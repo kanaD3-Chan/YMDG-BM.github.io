@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>跨模态隐写与 CTF 取证 · 图像 / 音频 / 文本</title>
+  <link rel="stylesheet" href="../_engine/base.css" />
+  <link rel="stylesheet" id="theme-link" href="../_engine/themes/academic-paper.css" />
+  <link rel="stylesheet" href="../_engine/animations.css" />
+  <link rel="stylesheet" href="./deck.css" />
+</head>
+<body class="tpl-steglab" data-deck-id="steg-theory-deck" data-themes="academic-paper,minimal-white,tokyo-night,blueprint">
+  <div class="progress-bar"><div class="progress-fill"></div></div>
+
+  <div class="deck-viewport">
+    <div class="deck-stage">
+      <header class="deck-header">
+        <div class="deck-header-left">
+          <span class="deck-brand-dot"></span>
+          <span>信息隐写术 · 跨模态 CTF 精讲</span>
+        </div>
+        <div class="deck-header-right">
+          <span class="section-pill">课程导论</span>
+          <span class="theme-pill">academic-paper</span>
+        </div>
+      </header>
+
+      <main class="slides-container">
+        <!-- ================================================================
+             SLIDE 1 · COVER
+             ================================================================ -->
+        <section class="slide is-cover is-active" data-section="课程导论" data-title="跨模态隐写与 CTF 取证：图像 / 音频 / 文本">
+          <div class="cover-wrap">
+            <div data-anim="fade-up">
+              <div class="slide-eyebrow">INFORMATION HIDING · THREE MODALITIES · CTF FORENSICS</div>
+              <h1 class="cover-title">跨模态隐写与 CTF 取证<br />图像 · 音频 · 文本</h1>
+              <p class="cover-subtitle">
+                从像素冗余、容器结构到 CTF 取证流程，系统剖析图像 / 音频 / 文本隐写的嵌入机制、分析顺序与常见工具链
+              </p>
+              <div class="cover-meta">
+                <span class="badge">空域 · 结构域 · CTF 取证</span>
+                <span class="badge badge-ok">隐写嵌入 × 隐写分析</span>
+                <span class="badge badge-warn">StegLab 工作台</span>
+              </div>
+              <div class="cover-shortcuts">
+                <span><span class="kbd">←</span> <span class="kbd">→</span> 翻页</span>
+                <span><span class="kbd">S</span> 演讲者提词窗</span>
+                <span><span class="kbd">T</span> 切换主题</span>
+                <span><span class="kbd">O</span> 幻灯片总览</span>
+                <span><span class="kbd">N</span> 逐字稿抽屉</span>
+                <span><span class="kbd">F</span> 全屏</span>
+              </div>
+              <div class="cover-start-row">
+                <button type="button" class="demo-btn cover-start" data-cover-next>进入原理讲解 →</button>
+                <span class="cover-start-note">第 2 页 · 隐写 vs 加密与核心权衡</span>
+              </div>
+            </div>
+
+            <div class="cover-emblem" data-anim="scale-in" data-delay="1">
+              <div class="slide-eyebrow" style="margin-bottom: 2px;">THREE MODALITIES · CORE MECHANISMS</div>
+              <div class="modality-pill-row">
+                <div><strong>🖼 图像隐写</strong><br /><span style="font-size:11.5px;color:var(--text-3)">空域 LSB 位平面 · PNG Chunk / EOF · 通道差分与 LSB 扫描</span></div>
+                <span class="badge">视觉冗余</span>
+              </div>
+              <div class="modality-pill-row">
+                <div><strong>🎵 音频隐写</strong><br /><span style="font-size:11.5px;color:var(--text-3)">WAV 时域 LSB · STFT 高频语谱图 · 波形 / 试听 / 取证</span></div>
+                <span class="badge">听觉掩蔽</span>
+              </div>
+              <div class="modality-pill-row">
+                <div><strong>📝 文本隐写</strong><br /><span style="font-size:11.5px;color:var(--text-3)">Unicode 零宽字符 · 同形异体字替换 · 行尾空白 SNOW</span></div>
+                <span class="badge">编码缝隙</span>
+              </div>
+              <div class="callout" style="margin-top: 2px; font-size: 12.2px;">
+                <strong>核心三问：</strong>信息如何藏进去 · 痕迹如何暴露 · 失真后谁还活着
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <p><strong>开场切入</strong>：大家好，今天这组幻灯片不讲某个具体软件怎么点按钮，而是专门把<strong>图像、音频、文本</strong>这三大模态隐写术背后的底层原理梳理清楚。</p>
+            <p>无论是图片像素、声音波形，还是看起来再普通不过的一段文字，信息隐藏本质上都在利用人类感官的盲区，或者文件格式与字符编码里的冗余语义。每一讲我们都会围绕三个问题展开：秘密是怎么写进去的、检测方怎么用结构分析或透视工具抓出痕迹、经过压缩转发等干扰之后谁还能幸存。</p>
+            <p>本版内容同步对齐 StegLab 轻量 CTF 工具箱：图像 LSB / PNG Chunk / EOF / 通道位平面 / LSB 扫描，音频 WAV LSB / 高频语谱图，文本零宽字符 / 同形字 / 行尾空白，以及文件头尾、strings、内嵌文件提取。</p>
+            <p><strong>过渡</strong>：正式拆解三大模态之前，先花两分钟明确隐写术在信息安全里的定位，以及它与密码学的根本差异。</p>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 2 · STEGO VS CRYPTO & TRIANGLE TRADE-OFF
+             ================================================================ -->
+        <section class="slide" data-section="基础理论" data-title="隐写 vs 加密：隐匿存在性与核心权衡">
+          <div class="slide-eyebrow">FOUNDATIONS · CRYPTOGRAPHY VS STEGANOGRAPHY</div>
+          <h2 class="slide-title">隐写 vs 加密：隐匿“存在性”与核心三角权衡</h2>
+          <p class="slide-lead">
+            <strong>密码学</strong>保护内容不被看懂，<strong>隐写术</strong>保护“通信行为本身”不被察觉；二者叠加可实现内容与存在性的双重隐藏。
+          </p>
+
+          <div class="grid-2" data-anim="fade-up">
+            <div class="card card-accent">
+              <div class="badge-row">
+                <span class="badge">本质差异与互斥约束</span>
+              </div>
+              <h3>为什么光有加密还不够？</h3>
+              <ul class="clean-list anim-stagger-list">
+                <li><strong>密码学（Cryptography）</strong>：将明文转换为高熵随机密文，窃听者虽读不懂内容，却一眼就能识别“存在秘密通信”并予以阻断。</li>
+                <li><strong>隐写术（Steganography）</strong>：把秘密编码进自然图像、声音或常规文本的冗余位中，令观察者根本不会起疑。</li>
+                <li><strong>纵深组合</strong>：先以密钥流加密明文，再将密文嵌入载体，即便载体结构意外暴露也无法直接读出明文。</li>
+              </ul>
+              <div class="triangle-row" style="margin-top: auto;">
+                <div class="triangle-cell">
+                  <b>不可感知性</b>
+                  载体修改不引起视觉、听觉或版面异常
+                </div>
+                <div class="triangle-cell">
+                  <b>嵌入容量</b>
+                  单位载体能承载的有效秘密比特数
+                </div>
+                <div class="triangle-cell">
+                  <b>鲁棒性</b>
+                  抵御有损压缩、重采样或转发清洗的能力
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-accent-2">
+              <div class="badge-row">
+                <span class="badge badge-ok">直观原理演示</span>
+                <span class="badge badge-neutral">表象无异 vs 底层字节流</span>
+              </div>
+              <h3>同一个字符串的三副面孔</h3>
+              <div class="demo-frame xray-demo" data-demo="xray">
+                <div class="demo-head">
+                  <span class="demo-title">UTF-8 字节流透视台</span>
+                  <div class="seg" role="group" aria-label="文本视图切换">
+                    <button type="button" class="seg-btn" data-xray-mode="normal" aria-pressed="true">普通视图</button>
+                    <button type="button" class="seg-btn" data-xray-mode="xray">X 光透视</button>
+                    <button type="button" class="seg-btn" data-xray-mode="hex">UTF-8 Hex</button>
+                  </div>
+                </div>
+                <div class="xray-screen is-normal-on" data-xray-screen aria-live="polite"></div>
+                <div class="xray-stats">
+                  <span>可见字符 <b data-stat-chars>32</b></span>
+                  <span>零宽字符 <b data-stat-zwc>32</b></span>
+                  <span>UTF-8 总字节 <b data-stat-bytes>192 B</b></span>
+                  <span class="xray-status" data-xray-status data-tone="neutral">可见字符完全正常 · 0 处可疑</span>
+                </div>
+                <p class="demo-hint">
+                  点击 <strong>“X 光透视”</strong> 观察零宽码点现形；再切 <strong>Hex</strong> 查看真实十六进制字节。视觉零差异并不代表底层没有额外信息。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <p><strong>核心对比</strong>：这一页用一句话就能定调——<strong>加密让拦截者看不懂内容，隐写让拦截者根本不知道这里有内容</strong>。</p>
+            <p>下方这三个方块是隐写术永远绕不开的<strong>三角权衡（Steganographic Triangle）</strong>：不可感知性、嵌入容量和鲁棒性三者互相制约。你把每个像素改动的位数调大，容量涨了，但画质就崩了；反过来想扛住有损压缩，就得把信号加粗或者做多倍重复编码，容量必然下降。</p>
+            <p>右边准备了一个<strong>UTF-8 三视图演示台</strong>：现在“普通视图”下看这段话完全正常，点一下 <strong>“X 光透视”</strong>，藏在字缝里的零宽字符立刻铺满屏幕；再切到 <strong>Hex</strong>，可以看到每个零宽符号在底层都实实在在占着三个字节。</p>
+            <p><strong>过渡</strong>：在真正把数据写进图片、音频或文本之前，所有隐写系统都必须先解决一个通用工程与编码问题：怎么知道载荷到哪儿结束？</p>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 3 · FRAMING, ENCRYPTION & PRNG PERMUTATION THEORY
+             ================================================================ -->
+        <section class="slide" data-section="编码理论" data-title="通用编码底座：载荷定界、校验与 PRNG 置乱">
+          <div class="slide-eyebrow">ENCODING LAYER · FRAMING &amp; PERMUTATION</div>
+          <h2 class="slide-title">通用编码底座：载荷定界、完整性校验与置乱</h2>
+          <p class="slide-lead">
+            面向载体的比特流总是连续不断的；嵌入前必须解决<strong>“如何定界与验错”</strong>以及<strong>“如何消除空间聚集特征”</strong>两个共性问题。
+          </p>
+
+          <div class="step-flow anim-stagger-list" style="margin-bottom: 14px;">
+            <div class="step-item">
+              <div class="step-num">STAGE 01 · 封包</div>
+              <div class="step-title">定界与长度编码</div>
+              <div class="step-desc">通过结束哨兵或显式长度帧头，令提取端在海量载体比特中准确截断载荷边界。</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">STAGE 02 · 混淆</div>
+              <div class="step-title">流加密与完整性</div>
+              <div class="step-desc">对正文施以密钥流异或，并以明文 CRC32 区分“无载荷 / 数据损坏 / 密钥错误”。</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">STAGE 03 · 映射</div>
+              <div class="step-title">顺序扫描 vs PRNG 置乱</div>
+              <div class="step-desc">用密码学 PRNG 洗牌写入槽位索引，消除连续修改留下的局部统计突变边界。</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">STAGE 04 · 调制</div>
+              <div class="step-title">物理域嵌入载体</div>
+              <div class="step-desc">按模态特性映射至像素最低位、PNG 数据块、PCM 采样或 Unicode 字符。</div>
+            </div>
+          </div>
+
+          <div class="grid-2" data-anim="fade-up" data-delay="1">
+            <div class="card">
+              <div class="badge-row"><span class="badge badge-neutral">策略 A · 裸字节流定界（Raw Stream）</span></div>
+              <p>直接写入载荷字节流，并在末尾附加单个空字节 <code>0x00</code>（<code>\0</code>）作为终止哨兵，无需额外帧头开销。</p>
+              <div class="byte-strip" style="grid-template-columns: 3fr 1fr;">
+                <div class="byte-box is-hi">UTF-8 / 二进制载荷<span>连续比特流</span></div>
+                <div class="byte-box">0x00<span>\0 终止哨兵</span></div>
+              </div>
+              <div class="callout callout-warn" style="margin-top: auto; font-size: 12px;">
+                <strong>局限：</strong>若载荷本身含 <code>0x00</code> 会被提前截断；载体未嵌密时易把随机最低位误读为“假文本”，且无纠错/验错能力。
+              </div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="badge-row"><span class="badge">策略 B · 结构化帧头（Framed Protocol）</span><span class="badge badge-ok">自同步 + CRC32</span></div>
+              <div class="byte-strip byte-strip-framed">
+                <div class="byte-box is-hi">Magic<span>4B 魔数标识</span></div>
+                <div class="byte-box">Ver<span>1B 版本</span></div>
+                <div class="byte-box">Flags<span>1B 标志位</span></div>
+                <div class="byte-box">Len<span>4B u32 BE</span></div>
+                <div class="byte-box">CRC32<span>4B 明文校验</span></div>
+                <div class="byte-box is-hi">Body<span>明文或密文</span></div>
+              </div>
+              <p style="font-size: 12.6px; margin: 0;">
+                若启用口令，可由 <code>SHA-256(Key || Magic)</code> 派生 <code>ChaCha20</code> 密钥流加密 <code>Body</code>；由于 CRC32 始终针对<strong>明文</strong>计算，解密失败会触发校验不匹配。
+              </p>
+              <div class="callout" style="margin-top: auto; font-size: 12px;">
+                <strong>安全权衡：</strong>明文帧头便于快速验真与定位，但也会在二进制层面暴露固定魔数特征，需结合索引置乱降低暴露面。
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <p><strong>共性底座</strong>：在讲图像、音频、文本之前，我们先看清它们共享的一层编码逻辑。很多人初学隐写时常忽略一个问题：一张 512×512 的图片能藏上百 KB，如果我只藏了 20 个字节，提取端怎么知道读到第 20 字节就该停下来？</p>
+            <p>最朴素的做法是末尾加一个 <code>0x00</code> 空字节哨兵，也就是左边这种<strong>裸流定界</strong>；但它的缺点很明显，万一随机噪声里刚好凑出一个字节，或者原数据本身含有零字节，提取就会出错。</p>
+            <p>更稳健的方案是右边这种<strong>结构化帧头</strong>：用魔数快速识别、用无符号长度字段精确定界、再用基于明文的 CRC32 校验完整性。如果叠加 ChaCha20 流加密，错误密钥解密后 CRC 对不上，就能明确知道是密钥错而非未嵌入。再加上 <strong>PRNG 槽位洗牌</strong>，就能防止所有比特都扎堆挤在载体最前面。</p>
+            <p><strong>过渡</strong>：底座铺好之后，我们正式进入第一大模态——图像隐写。</p>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 4 · IMAGE 1: SPATIAL LSB & BIT-PLANE / POV ANALYSIS
+             ================================================================ -->
+        <section class="slide" data-section="图像隐写 · 空域" data-title="图像隐写（一）：空域 LSB 与位平面 / 统计取证">
+          <div class="slide-eyebrow">IMAGE STEGANOGRAPHY · SPATIAL DOMAIN</div>
+          <h2 class="slide-title">图像隐写（一）：空域 LSB 与位平面 / 统计取证</h2>
+          <p class="slide-lead">
+            修改像素最低有效位仅造成 <code>±1</code> 的微弱扰动，人眼视觉系统难以分辨——但在<strong>位平面分解</strong>与<strong>直方图成对值</strong>下无所遁形。
+          </p>
+
+          <div class="grid-2" data-anim="fade-up">
+            <div class="card card-accent">
+              <div class="badge-row">
+                <span class="badge">空域最低有效位（Spatial LSB）</span>
+                <span class="badge badge-neutral">像素值 ±1 扰动</span>
+              </div>
+              <h3>512×512 位平面与差分热点交互剖析</h3>
+              <div class="demo-frame lsb-demo" data-demo="lsb">
+                <div class="demo-head">
+                  <span class="demo-title">空域修改分布模拟器</span>
+                  <div class="seg" role="group" aria-label="LSB 取证视图">
+                    <button type="button" class="seg-btn" data-lsb-mode="stego" aria-pressed="true">载密原图</button>
+                    <button type="button" class="seg-btn" data-lsb-mode="diff">差分 ×64</button>
+                    <button type="button" class="seg-btn" data-lsb-mode="bit0">Bit 0</button>
+                    <button type="button" class="seg-btn" data-lsb-mode="bit7">Bit 7</button>
+                  </div>
+                </div>
+                <div class="lsb-stage">
+                  <div class="viz-shell lsb-shell">
+                    <canvas data-lsb-canvas width="448" height="448" aria-label="512×512 测试图的 LSB 取证视图"></canvas>
+                    <span class="viz-tag">512² · <span data-lsb-mode-label>载密原图</span></span>
+                  </div>
+                  <div class="lsb-readout">
+                    <p data-lsb-desc></p>
+                    <div class="readout-grid">
+                      <span>PSNR <b data-lsb-psnr>—</b></span>
+                      <span>改动像素 <b data-lsb-changed>—</b></span>
+                      <span>修改分布 <b data-lsb-boundary>—</b></span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" data-lsb-prng />
+                      <span class="track"></span>
+                      <span>PRNG 像素置乱</span>
+                    </label>
+                    <span class="readout-tip">点击画面可循环切换 4 种取证视图</span>
+                  </div>
+                </div>
+              </div>
+              <div class="formula-box">
+                容量 C = ⌊W × H × C<sub>ch</sub> × b / 8⌋ B &nbsp;|&nbsp; PSNR = 10·log₁₀(255² / MSE)
+              </div>
+            </div>
+
+            <div class="card card-accent-2">
+              <div class="badge-row">
+                <span class="badge badge-ok">隐写分析理论</span>
+                <span class="badge badge-warn">视觉无感 ≠ 统计安全</span>
+              </div>
+              <h3>空域 LSB 的三大暴露途径与抗性极限</h3>
+              <ul class="clean-list anim-stagger-list">
+                <li><strong>位平面切片（Bit-Plane Slicing）</strong>：8-bit 通道可拆分为 <code>Bit 7..0</code> 八张二值平面。高位承载边缘轮廓，顺序 LSB 会在 <code>Bit 0</code> 顶部划出突兀的随机噪点带与“写入截断线”。</li>
+                <li><strong>PRNG 置乱的边界</strong>：以伪随机序列洗牌像素索引虽能打散“顶部横线”，消除空间聚簇，但并不减少总修改比特数，仍会被高阶统计捕获。</li>
+                <li><strong>PoV 成对值效应（Pairs of Values）</strong>：随机 0/1 比特覆写最低位会令偶数灰阶 <code>2m</code> 与奇数灰阶 <code>2m+1</code> 发生等概率互转，直方图中相邻偶奇柱高趋于拉平（卡方 <code>χ²</code> 检验基础）。</li>
+                <li><strong>有损重建即毁灭</strong>：空域 LSB 直接依赖精确像素整数值，任何 JPEG 压缩、缩放或锐化滤镜都会瞬间抹除隐藏比特。</li>
+              </ul>
+              <div class="callout callout-warn" style="margin-top: auto; font-size: 12px;">
+                <strong>位深权衡：</strong>每通道写 <code>1 bit</code> 时最大误差仅 <code>1/255</code>；若提高到 <code>4 bit</code>，容量翻 4 倍，但最大误差扩至 <code>±15</code>，画面出现明显色阶断层。
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <p><strong>图像空域原理</strong>：最经典的图像隐写就是<strong>空域 LSB（最低有效位替换）</strong>。24 位真彩色图每个像素 RGB 三个通道各占 8 个比特，如果我们只动最后一位 Bit 0，像素亮度最多只偏移正负 1，人眼根本分辨不出差异，PSNR 通常在 50 分贝以上。</p>
+            <p><strong>为什么仍然会露馅？</strong>请看左边的交互模拟器：如果把 8 个比特平面单独切片拆出来，高位 Bit 7 呈现的是画面骨架，而一旦切到 <strong>Bit 0</strong> 或 <strong>差分 ×64</strong>，你会发现画面上方赫然多了一块高对比的随机噪点条带——这就是<strong>顺序写入</strong>暴露出来的边界。</p>
+            <p>打开右下角的 <strong>PRNG 像素置乱</strong>，顶部边界消失了，但代价是全图统计特性发生了变化：原本自然图片里相邻偶数灰度和奇数灰度的数量并不相等，随机写入 LSB 会把 2m 和 2m+1 的直方图柱高拉平，这就是经典的 <strong>PoV 成对值效应</strong>。</p>
+            <p><strong>过渡</strong>：既然直接改像素容易留下统计痕迹，也不抗压缩，那如果不动像素值本身，信息还能藏在图片的哪里？</p>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 5 · IMAGE 2: PNG CONTAINER STRUCTURE (CHUNK & EOF)
+             ================================================================ -->
+        <section class="slide" data-section="图像隐写 · 结构域" data-title="图像隐写（二）：PNG 容器结构层（Chunk 与 EOF）">
+          <div class="slide-eyebrow">IMAGE STEGANOGRAPHY · FILE STRUCTURE LAYER</div>
+          <h2 class="slide-title">图像隐写（二）：容器结构层（Chunk 注入与 EOF 尾附）</h2>
+          <p class="slide-lead">
+            图片文件既是像素矩阵，也是严格遵循二进制规范的容器。利用解析器的<strong>“容错跳过机制”</strong>，可在 <strong>像素完全零失真</strong> 下藏入海量数据。
+          </p>
+
+          <div class="grid-2" data-anim="fade-up">
+            <div class="card card-accent">
+              <div class="badge-row">
+                <span class="badge">容器冗余理论</span>
+                <span class="badge badge-ok">像素 PSNR = ∞</span>
+              </div>
+              <h3>两种典型结构层隐写路径</h3>
+              <ul class="clean-list anim-stagger-list">
+                <li><strong>自定义辅助 Chunk 注入</strong>：PNG 在 8 字节文件头后由多个数据块拼接而成。按规范构造 <code>[Length | Type | Data | CRC32]</code> 并插入 <code>IDAT</code> 之后、<code>IEND</code> 之前，所有符合规范的解码器均会完整渲染画面。</li>
+                <li><strong>大小写第 5 比特语义位</strong>：PNG 约定用 4 字节块类型字母的大小写编码兼容属性——以示例名 <code>stEg</code> 为例：<code>s</code>（小写）=<strong>辅助块</strong>（未知时可安全跳过）、<code>t</code>（小写）=<strong>私有块</strong>、<code>E</code>（大写）=保留位、<code>g</code>（小写）=安全复制。</li>
+                <li><strong>IEND 尾部附加（EOF Append）</strong>：直接在文件结束块 <code>IEND</code> 之后追加任意字节。图像解码器读到 <code>IEND</code> 即中止解析，尾部数据在常规看图软件下完全隐身。</li>
+              </ul>
+              <div class="callout callout-warn" style="margin-top: auto; font-size: 12px;">
+                <strong>优势与脆弱性：</strong>像素零修改、容量几乎不受画面尺寸限制；但结构树扫描一眼就能揪出非常规块或尾部溢出，且一旦经编辑器<strong>重新编码保存（Re-encode）</strong>，未知辅助块与 EOF 字节均会被丢弃。
+              </div>
+            </div>
+
+            <div class="card card-danger">
+              <div class="badge-row">
+                <span class="badge badge-danger">PNG 二进制结构剖析</span>
+                <span class="badge badge-neutral">点击字段查看规范语义</span>
+              </div>
+              <h3>标准 Chunk 链与可疑私有块布局</h3>
+              <div class="demo-frame chunk-demo" data-demo="chunk">
+                <div class="chunk-chain">
+                  <button type="button" class="chunk-pill" data-chunk-key="sig">8B 签名</button>
+                  <span class="chunk-arrow">›</span>
+                  <button type="button" class="chunk-pill" data-chunk-key="ihdr">IHDR</button>
+                  <span class="chunk-arrow">›</span>
+                  <button type="button" class="chunk-pill" data-chunk-key="idat">IDAT …</button>
+                  <span class="chunk-arrow">›</span>
+                  <button type="button" class="chunk-pill is-sus" data-chunk-key="steg">stEg（私有块）</button>
+                  <span class="chunk-arrow">›</span>
+                  <button type="button" class="chunk-pill" data-chunk-key="iend">IEND</button>
+                </div>
+                <div class="byte-strip byte-strip-chunk">
+                  <button type="button" class="byte-box" data-chunk-key="length">Length<span>4B 大端</span></button>
+                  <button type="button" class="byte-box is-danger" data-chunk-key="type">stEg<span>4B Type</span></button>
+                  <button type="button" class="byte-box is-hi" data-chunk-key="data">Payload<span>隐藏数据</span></button>
+                  <button type="button" class="byte-box" data-chunk-key="crc">CRC32<span>Type+Data</span></button>
+                </div>
+                <div class="chunk-detail" data-chunk-detail aria-live="polite"></div>
+              </div>
+              <p class="demo-hint" style="margin-top: auto;">
+                <strong>核心启示：</strong>看图软件能够正常打开文件、且每个块 CRC32 校验全部通过，只说明它满足<strong>格式合规性</strong>，绝不代表内部没有夹带私有块或尾部载荷。
+              </p>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <p><strong>从像素层跨到格式层</strong>：只要不改像素，PSNR 就是无穷大，常规直方图和位平面检测就完全失效了——这就是文件结构层隐写的思路。</p>
+            <p>以最经典的 PNG 格式为例，右边这个交互示意图把它的二进制骨架拆开了：8 字节魔数签名后面跟着一个个标准的 Chunk。每个块都是固定的四段结构：长度、四字母类型、数据体和覆盖 Type 加 Data 的 CRC32。</p>
+            <p>这里有一个非常精巧的设计：PNG 用块名字母的<strong>大小写</strong>（也就是 ASCII 码第 5 比特）来表达兼容性。首字母小写意味着“辅助块”，解码器不认识它可以安全跳过而不报错；第二个字母小写表示“私有块”；最后重算一遍合法的 CRC32，看图软件就会当作什么事都没发生。</p>
+            <p>至于另一种做法 <strong>EOF 尾附</strong>，则是直接把载荷粘在 <code>IEND</code> 结束块之后，更加简单粗暴，但也更容易被文件头尾长度比对揪出来，而且图片只要经过画图软件重新另存一遍，结构层隐写就会被彻底清洗。</p>
+            <p><strong>过渡</strong>：那如果图片既不能在结构里夹私货，又要面对社交媒体强制执行的 JPEG 有损重压缩，我们该把信息藏到哪里？</p>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 6 · IMAGE FORENSICS: MAGIC, STRINGS, CARVE & LSB SCAN
+             ================================================================ -->
+        <section class="slide" data-section="图像取证 · CTF" data-title="图像 CTF 取证：魔术字节、内嵌文件与 LSB 扫描">
+          <div class="slide-eyebrow">IMAGE FORENSICS · IDENTIFY → INSPECT → CARVE → SCAN</div>
+          <h2 class="slide-title">图像 CTF 取证：先认文件，再看痕迹</h2>
+          <p class="slide-lead">
+            不看扩展名，先看<strong>魔术字节</strong>；再查文件尾、strings 与内嵌文件；最后才进入通道、位平面、差分和 LSB 快速扫描。
+          </p>
+
+          <div class="grid-2" data-anim="fade-up">
+            <div class="card card-accent">
+              <div class="badge-row">
+                <span class="badge">标准四步</span>
+                <span class="badge badge-warn">CTF Misc</span>
+              </div>
+              <h3>拿到图片先做什么？</h3>
+              <ol class="clean-list">
+                <li><strong>认类型：</strong>PNG <code>89 50 4E 47</code>、JPEG <code>FF D8 FF</code>、BMP <code>42 4D</code>、GIF <code>47 49 46 38</code>。扩展名与真实类型不一致，往往就是第一层。</li>
+                <li><strong>看文件尾：</strong>PNG 以 <code>IEND</code> 结束、JPEG 以 <code>FF D9</code> 结束；尾部之后还有数据，通常就是附加载荷。</li>
+                <li><strong>跑 strings：</strong>搜索 <code>flag{</code>、<code>STEG{</code>、<code>CTF{</code>、Base64 片段与 URL。</li>
+                <li><strong>分离内嵌文件：</strong>按 PNG / JPEG / ZIP / PDF / RAR 签名扫描偏移，再按各自文件尾切出。</li>
+              </ol>
+              <div class="callout" style="margin-top: auto; font-size: 12px;">
+                <strong>顺序很重要：</strong>先结构、后像素。很多题在文件尾或 Chunk 里就已经给出 Flag，根本不需要做 LSB。
+              </div>
+            </div>
+
+            <div class="card card-accent-2">
+              <div class="badge-row">
+                <span class="badge badge-ok">StegLab 图像分析台</span>
+                <span class="badge badge-neutral">通道 / 位平面 / 差分</span>
+              </div>
+              <h3>最后再进入像素层</h3>
+              <div class="step-flow" style="grid-template-columns: 1fr 1fr;">
+                <div class="step-item">
+                  <div class="step-num">STEP 01 · 结构</div>
+                  <div class="step-title">PNG Chunk 树</div>
+                  <div class="step-desc">查 <code>tEXt / zTXt / stEg</code>、CRC 是否合法、IEND 之后是否还有数据。</div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">STEP 02 · 通道</div>
+                  <div class="step-title">R / G / B / 亮度</div>
+                  <div class="step-desc">逐个通道看 bit 0–7，寻找被画成位图的文字或规则噪点带。</div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">STEP 03 · 差分</div>
+                  <div class="step-title">原图 vs 载密图</div>
+                  <div class="step-desc">×16 / ×64 / 二值高亮，快速定位被修改的像素区域。</div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">STEP 04 · 扫描</div>
+                  <div class="step-title">LSB 快速扫描</div>
+                  <div class="step-desc">R/G/B/RGB × 低 1–4 bit × 0–7 单 bit 平面，直接搜可打印字符串。</div>
+                </div>
+              </div>
+              <div class="callout callout-ok" style="margin-top: auto; font-size: 12px;">
+                <strong>命中示例：</strong><code>RGB · bit 0 → "STEG{L5B_1S_3ASY}"</code>。扫描结果只是线索，最终仍要结合通道、位深与载荷模式验证。
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <p><strong>从“隐写嵌入”切到“隐写分析”</strong>：前面两页讲的是怎么把信息写进图像；这一页换成 CTF 选手拿到一张可疑图片时的真实顺序。</p>
+            <p>第一步永远不是打开 LSB 工具，而是<strong>确认文件到底是什么</strong>。把扩展名改回真实类型、看魔术字节、看文件尾是否还有 ZIP/PNG/PDF 的签名，往往就能直接拿到附加文件。第二步才是 strings 和结构树。</p>
+            <p>最后才进入像素层：StegLab 的通道/位平面、差分和 LSB 快速扫描能覆盖最常见的一类题。需要提醒的是，LSB 扫描命中不等于答案，可能只是图像自身的压缩纹理，必须结合位深、通道和载荷封包再验证。</p>
+            <p><strong>过渡</strong>：图像取证先讲到这里，下面进入音频。</p>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 7 · AUDIO 1: PCM TIME-DOMAIN LSB & SNR THEORY
+             ================================================================ -->
+        <section class="slide" data-section="音频隐写 · 时域" data-title="音频隐写（一）：PCM 时域 LSB 与信噪比理论">
+          <div class="slide-eyebrow">AUDIO STEGANOGRAPHY · TIME DOMAIN (PCM LSB)</div>
+          <h2 class="slide-title">音频隐写（一）：PCM 时域 LSB 与信噪比理论</h2>
+          <p class="slide-lead">
+            未压缩 PCM 音频每秒拥有数万个离散量化采样，提供远超静态图像的时域容量；但其最低比特同样极易被心理声学有损编码抹除。
+          </p>
+
+          <div class="grid-2" data-anim="fade-up">
+            <div class="card card-accent">
+              <div class="badge-row">
+                <span class="badge">16-bit PCM 波形调制</span>
+                <span class="badge badge-ok">超高时域容量</span>
+              </div>
+              <h3>采样点最低位替换原理</h3>
+              <div class="wave-banner" aria-hidden="true">
+                <svg viewBox="0 0 520 46" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="wave-grad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="var(--accent)" stop-opacity="0.35" />
+                      <stop offset="0.5" stop-color="var(--accent-2)" stop-opacity="0.9" />
+                      <stop offset="1" stop-color="var(--accent)" stop-opacity="0.35" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 23 L8 20 L16 27 L24 17 L32 25 L40 12 L48 30 L56 21 L64 24 L72 9 L80 33 L88 19 L96 26 L104 15 L112 28 L120 22 L128 7 L136 34 L144 18 L152 25 L160 13 L168 30 L176 21 L184 24 L192 10 L200 35 L208 20 L216 27 L224 16 L232 29 L240 22 L248 11 L256 32 L264 18 L272 26 L280 14 L288 31 L296 21 L304 25 L312 9 L320 34 L328 19 L336 27 L344 17 L352 29 L360 22 L368 12 L376 33 L384 18 L392 26 L400 15 L408 30 L416 21 L424 24 L432 10 L440 35 L448 20 L456 27 L464 16 L472 29 L480 22 L488 13 L496 31 L504 19 L512 25 L520 23"
+                        fill="none" stroke="url(#wave-grad)" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M0 23 L8 26 L16 19 L24 29 L32 21 L40 34 L48 16 L56 25 L64 22 L72 37 L80 13 L88 27 L96 20 L104 31 L112 18 L120 24 L128 39 L136 12 L144 28 L152 21 L160 33 L168 16 L176 25 L184 22 L192 36 L200 11 L208 26 L216 19 L224 30 L232 17 L240 24 L248 35 L256 14 L264 28 L272 20 L280 32 L288 15 L296 25 L304 21 L312 37 L320 12 L328 27 L336 19 L344 29 L352 17 L360 24 L368 34 L376 13 L384 28 L392 20 L400 31 L408 16 L416 25 L424 22 L432 36 L440 11 L448 26 L456 19 L464 30 L472 17 L480 24 L488 33 L496 15 L504 27 L512 21 L520 23"
+                        fill="none" stroke="url(#wave-grad)" stroke-width="1.2" stroke-opacity="0.45" stroke-linejoin="round" />
+                  <line x1="0" y1="23" x2="520" y2="23" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4" />
+                </svg>
+              </div>
+              <ul class="clean-list anim-stagger-list">
+                <li><strong>离散采样密集</strong>：标准 <code>44.1 kHz / 16-bit</code> 单声道 PCM 每秒有 <code>44,100</code> 个采样点（范围 <code>-32768..32767</code>），最低 1 bit 容量即约 <strong>5.5 KB/s</strong>。</li>
+                <li><strong>量化噪声等效</strong>：改写每个采样最低 <code>1–2 bit</code>，相当于向原始波形注入极微弱的均匀量化白噪声（相对满量程约 <code>-90 dB</code>）。</li>
+                <li><strong>文件头不变性</strong>：严格保留 WAV 容器 <code>RIFF/fmt/data</code> 头部与采样率参数，所有播放器均可正常解码。</li>
+              </ul>
+              <div class="formula-box">
+                SNR (dB) = 10 · log₁₀( ∑ s[n]² / ∑ (s'[n] − s[n])² )
+              </div>
+            </div>
+
+            <div class="card card-accent-2">
+              <div class="badge-row">
+                <span class="badge badge-ok">听觉透明性与脆弱边界</span>
+              </div>
+              <h3>为什么“听不出来”却不抗转换？</h3>
+              <ul class="clean-list anim-stagger-list">
+                <li><strong>高信噪比听觉掩蔽</strong>：当 1-bit LSB 嵌入使载体信噪比保持在 <code>40 dB</code> 以上时，人耳对微弱本底噪声几乎完全无感；但在静音段（振幅接近 0）连续写入会形成微弱嘶嘶底噪。</li>
+                <li><strong>PRNG 采样索引置乱</strong>：与图像类似，用伪随机数打乱采样点写入顺序，可将局部修改分散到整段音频，避免静音段集中爆露异常熵。</li>
+                <li><strong>叠加密码学保护</strong>：先以密钥流加密载荷再写入时域 LSB，即使隐写信道被发现，第三方无口令也无法恢复明文内容。</li>
+                <li><strong>有损编码的致命清洗</strong>：一旦将 WAV 转码为 <strong>MP3 / AAC / Opus</strong>，心理声学编码器会彻底丢弃听觉掩蔽阈值以下的频率与量化精度，时域 LSB 比特流会 <strong>100% 毁坏</strong>。</li>
+              </ul>
+              <div class="callout callout-warn" style="margin-top: auto; font-size: 12px;">
+                <strong>核心对比：</strong>时域 LSB 适合高容量无损传输，但对格式重编码、模拟重录与重采样零容忍。
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <p><strong>音频时域 LSB</strong>：理解了图像空域 LSB 之后，音频的时域 LSB 几乎是一模一样的数学逻辑，只是载体从二维像素变成了按时间排列的一维 16 位 PCM 采样序列。</p>
+            <p>为什么同样是写最低 1 比特，音频容量通常比普通图片大得多？算一笔账就知道了：44.1 kHz 的单声道音频每秒就有四万四千多个采样点，短短 8 秒就能提供四十几 KB 的嵌入空间；而在 16 位动态范围里改写最低 1 位，带来的能量扰动相比原波形微乎其微，信噪比通常在四五十分贝以上，人耳根本听不出来。</p>
+            <p>但也要记住它的两个弱点：第一，如果音频开头是一段静音，顺序写入会把底噪全堆在静音处；第二，时域 LSB 只能活在无损 WAV 里，只要经过 MP3、AAC 这些依赖心理声学模型的有损压缩，最低位瞬间就会被舍入清洗干净。</p>
+            <p><strong>过渡</strong>：那如果想把信息藏进音频的频率域，甚至让分析者在频谱图上直接用眼睛“看”出来，该怎么做？</p>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 8 · AUDIO 2: STFT SPECTROGRAM ART & UNCERTAINTY
+             ================================================================ -->
+        <section class="slide" data-section="音频隐写 · 时频域" data-title="音频隐写（二）：STFT 语谱图绘制与时频权衡">
+          <div class="slide-eyebrow">AUDIO STEGANOGRAPHY · TIME-FREQUENCY DOMAIN (STFT)</div>
+          <h2 class="slide-title">音频隐写（二）：STFT 语谱图绘制与时频测不准权衡</h2>
+          <p class="slide-lead">
+            利用短时傅里叶逆变换（ISTFT）将点阵图形注入人耳不敏感的 <strong>12–18 kHz 高频段</strong>，实现“听觉隐蔽、频谱可见”。
+          </p>
+
+          <div class="grid-2" data-anim="fade-up">
+            <div class="card card-accent">
+              <div class="badge-row">
+                <span class="badge">ISTFT 频谱绘制原理</span>
+                <span class="badge badge-warn">时频测不准原理</span>
+              </div>
+              <h3>如何把图像“画”进声音的频率轴？</h3>
+              <ul class="clean-list anim-stagger-list">
+                <li><strong>高频听觉盲区</strong>：成年人听觉与常见扬声器对 <code>13–18 kHz</code> 高频极不敏感；将微弱窄带正弦能量叠加在该频段，回放几乎无异样。</li>
+                <li><strong>点阵到 ISTFT 映射</strong>：二值位图纵轴对应频率 bin、横轴对应时间列；对每帧点亮的频点赋值，经 Hann 窗加权逆变换与重叠相加（OLA）合成时域波形。</li>
+                <li><strong>全局相位连续性</strong>：逐帧合成必须按全局采样位置计算相位 <code>φ = 2π·f·t</code>，否则相邻帧重叠相加会发生相消干涉导致字迹断裂。</li>
+                <li><strong>海森堡-加博尔时频权衡</strong>：FFT 窗长 <code>N</code> 越大，频率分辨率 <code>Δf = fs / N</code> 越高（纵向笔画清晰），时间分辨率 <code>Δt = N / fs</code> 越低（横向拖拽模糊）；窗短则反之。</li>
+              </ul>
+              <div class="formula-box">
+                Δt · Δf ≥ 1 / (4π) &nbsp;|&nbsp; Δf = f<sub>s</sub> / N
+              </div>
+            </div>
+
+            <div class="card card-accent-2">
+              <div class="badge-row">
+                <span class="badge badge-ok">Inferno 高频语谱图演示</span>
+                <span class="badge badge-neutral">切换窗长观察权衡</span>
+              </div>
+              <h3>12–17 kHz 频段 STFT 渲染对比</h3>
+              <div class="demo-frame spec-demo" data-demo="spec">
+                <div class="demo-head">
+                  <span class="demo-title">STFT 幅度谱（对数 dB · Inferno）</span>
+                  <div class="seg" role="group" aria-label="FFT 窗长">
+                    <button type="button" class="seg-btn" data-fft="512" aria-pressed="true">FFT 512</button>
+                    <button type="button" class="seg-btn" data-fft="1024">1024</button>
+                    <button type="button" class="seg-btn" data-fft="2048">2048</button>
+                  </div>
+                </div>
+                <div class="viz-shell spec-shell">
+                  <canvas data-spec-canvas width="1120" height="416" aria-label="12 到 17 千赫兹的 STFT 语谱图"></canvas>
+                  <span class="viz-tag">INFERNO · dB</span>
+                  <span class="viz-tag is-right">12–17 kHz</span>
+                </div>
+                <div class="spec-foot">
+                  <span class="stat-inline">时间分辨率 <b data-spec-time>—</b></span>
+                  <span class="stat-inline">频率分辨率 <b data-spec-freq>—</b></span>
+                  <button type="button" class="demo-btn is-ghost is-sm" data-spec-ocr>🔍 点阵回读</button>
+                  <span class="spec-ocr" data-spec-ocr-out></span>
+                </div>
+                <p class="demo-hint" data-spec-hint></p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <p><strong>语谱图隐写原理</strong>：音频是一维信号，但只要用加窗的短时傅里叶变换 STFT 按时间切片，它就变成了一张横轴为时间、纵轴为频率、亮度代表能量的二维语谱图。</p>
+            <p>语谱图绘制隐写的逻辑非常直观：成年人的听觉与普通音箱对 13 kHz 以上高频并不敏感，我们把字符或图案渲染成点阵，用逆短时傅里叶变换 ISTFT 把点亮的像素还原成对应频率的正弦波叠加进高频带。只要注意按全局时间对齐每一帧的相位，就不会在窗重叠时互相抵消。</p>
+            <p><strong>重点看右边的演示图</strong>：切换 <strong>FFT 512 → 1024 → 2048</strong>，能亲眼验证信号处理里的<strong>时频测不准原理</strong>。窗长拉大到 2048，频率划分更细，文字的上下笔画变锐利了，但时间窗口太长导致横向拖影糊在一起；窗长缩到 512，左右边界清清楚楚，纵向上却糊成一片。所以分析高频语谱图时，窗长必须折中选取。</p>
+            <p><strong>过渡</strong>：语谱图把信息摊在高频能量里，很容易被频谱分析一眼看见；有没有一种隐写，连频谱和波形看上去都很干净？</p>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 9 · AUDIO FORENSICS: SPECTROGRAM, LSB & CTF FLOW
+             ================================================================ -->
+        <section class="slide" data-section="音频取证 · CTF" data-title="音频 CTF：频谱图、WAV LSB 与取证流程">
+          <div class="slide-eyebrow">AUDIO FORENSICS · SPECTROGRAM → LSB → VERIFY</div>
+          <h2 class="slide-title">音频 CTF：先看语谱图，再试 WAV LSB</h2>
+          <p class="slide-lead">
+            大量音频题并不做复杂回声，而是把 Flag 直接画在<strong>高频语谱图</strong>里，或在 16-bit PCM 的<strong>最低位</strong>顺序写入。
+          </p>
+
+          <div class="grid-2" data-anim="fade-up">
+            <div class="card card-accent">
+              <div class="badge-row">
+                <span class="badge">标准四步</span>
+                <span class="badge badge-warn">WAV / 频谱</span>
+              </div>
+              <h3>拿到音频先做什么？</h3>
+              <ol class="clean-list">
+                <li><strong>认格式：</strong><code>RIFF ... WAVE</code>，确认采样率、声道数与 16-bit PCM；MP3/AAC 会先经历心理声学清洗，LSB 通常已失效。</li>
+                <li><strong>看语谱图：</strong>横轴时间、纵轴频率、亮度能量。先看全频段，再放大 10–20 kHz 高频段。Flag 经常就是画上去的一行字。</li>
+                <li><strong>试 LSB：</strong>按 1 bit、2 bit，顺序或 PRNG 置乱；载荷模式先 Framed 再 Raw，逐个提取。</li>
+                <li><strong>试听与校验：</strong>原音/载密音切换，确认没有明显爆音；用 CRC、SNR 或文件尾辅助判断。</li>
+              </ol>
+              <div class="callout" style="margin-top: auto; font-size: 12px;">
+                <strong>经验：</strong>先看高频语谱图，往往 10 秒内就能肉眼读出 Flag；LSB 是第二步，不要一上来就盲扫。
+              </div>
+            </div>
+
+            <div class="card card-accent-2">
+              <div class="badge-row">
+                <span class="badge badge-ok">StegLab 音频工作台</span>
+                <span class="badge badge-neutral">波形 / 语谱图 / 试听</span>
+              </div>
+              <h3>从可疑 WAV 到 Flag</h3>
+              <div class="step-flow" style="grid-template-columns: 1fr 1fr;">
+                <div class="step-item">
+                  <div class="step-num">STEP 01 · 波形</div>
+                  <div class="step-title">看时域</div>
+                  <div class="step-desc">观察削波、静音段、周期性脉冲与明显异常，先排除“音频本身有问题”。</div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">STEP 02 · 语谱图</div>
+                  <div class="step-title">高频放大</div>
+                  <div class="step-desc">Inferno 伪彩色显示 10–20 kHz；FFT 512/1024/2048 切换，兼顾时间与频率分辨率。</div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">STEP 03 · LSB</div>
+                  <div class="step-title">1–2 bit 提取</div>
+                  <div class="step-desc">RGB 换成采样点；Framed / Raw、顺序 / PRNG 逐个尝试。</div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">STEP 04 · 校验</div>
+                  <div class="step-title">试听与命令行复核</div>
+                  <div class="step-desc">用 <code>steg-cli analyze</code> 与 <code>extract audio</code> 交叉验证结果。</div>
+                </div>
+              </div>
+              <div class="callout callout-ok" style="margin-top: auto; font-size: 12px;">
+                <strong>LSB 容量：</strong><code>采样数 × 每采样位数 / 8</code>。44.1 kHz 单声道 10 秒、1 bit 约 55 KB，足以藏下大多数 Flag。
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <p><strong>音频 CTF 的第一反应</strong>：不是上脚本，而是先打开语谱图。很多题把 Flag 直接画在 14–18 kHz 高频段，放大高频后肉眼就能读出来。</p>
+            <p>如果语谱图没有明显图案，再回到时域 LSB：16-bit PCM 每个采样最低位只改 1，听感几乎没有变化，但容量很大。依次尝试 1 bit、2 bit，顺序与 PRNG 置乱，Framed 与 Raw 两种载荷模式。</p>
+            <p>最后一定要用试听和命令行交叉验证：频谱图看到的文字可能是干扰项，LSB 提取的结果也要检查 CRC 或 Flag 格式。这样一套流程基本覆盖入门到中等难度的音频 Misc 题。</p>
+            <p><strong>过渡</strong>：音频之后，进入第三大模态——最贴近日常文字、也最容易被忽视的文本隐写。</p>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 10 · TEXT STEGANOGRAPHY (ZWC / HOMOGLYPH / SNOW)
+             ================================================================ -->
+        <section class="slide" data-section="文本隐写" data-title="文本隐写：Unicode 不可见编码、同形字与行尾空白">
+          <div class="slide-eyebrow">TEXT STEGANOGRAPHY · UNICODE &amp; WHITESPACE</div>
+          <h2 class="slide-title">文本隐写：Unicode 编码缝隙与空白折叠机制</h2>
+          <p class="slide-lead">
+            离散文本不像像素或波形那样允许数值微调，因此只能借助<strong>不可见控制字符</strong>、<strong>跨区同形字形</strong>与<strong>渲染忽略的尾随空白</strong>藏匿信息。
+          </p>
+
+          <div class="grid-3" data-anim="fade-up">
+            <div class="card card-accent">
+              <div class="badge-row">
+                <span class="badge">零宽字符（ZWC）</span>
+                <span class="badge badge-ok">2 bit / 字符</span>
+                <button type="button" class="xray-card-toggle" data-xray-toggle="t4a" aria-pressed="true">
+                  <span class="led"></span>X 光 <span data-xray-label>开</span>
+                </button>
+              </div>
+              <h3>不可见 Unicode 控制码</h3>
+              <div class="xray-box" data-xray-box="t4a">
+                隐<span class="zwc-chip xray-chip" tabindex="0" data-tip="真实码点：U+200B|ZWSP · 零宽空格|UTF-8：E2 80 8B|屏幕宽度 0，文件里占 3 字节">[200B]</span>写<span class="zwc-chip xray-chip" tabindex="0" data-tip="真实码点：U+200C|ZWNJ · 零宽不连字|UTF-8：E2 80 8C|屏幕宽度 0，文件里占 3 字节">[200C]</span>术<span class="zwc-chip xray-chip" tabindex="0" data-tip="真实码点：U+200D|ZWJ · 零宽连接符|UTF-8：E2 80 8D|屏幕宽度 0，文件里占 3 字节">[200D]</span><span class="zwc-chip xray-chip" tabindex="0" data-tip="真实码点：U+FEFF|BOM / 零宽不换行空格|UTF-8：EF BB BF|屏幕宽度 0，文件里占 3 字节">[FEFF]</span>
+              </div>
+              <ul class="clean-list tight-list">
+                <li>用 4 种宽度为 0 的字符分别编码 <code>00 / 01 / 10 / 11</code>，均匀插入可见字符间隙。</li>
+                <li>视觉无版面变化，但每个零宽符号在 UTF-8 下占 <strong>3 字节</strong>；跨浏览器或聊天软件复制通常会保留。</li>
+              </ul>
+              <div class="map-strip">
+                <span><b>00</b> U+200B</span>
+                <span><b>01</b> U+200C</span>
+                <span><b>10</b> U+200D</span>
+                <span><b>11</b> U+FEFF</span>
+              </div>
+            </div>
+
+            <div class="card card-danger">
+              <div class="badge-row">
+                <span class="badge badge-danger">同形异体字（Homoglyph）</span>
+                <span class="badge badge-warn">1 bit / 字母</span>
+                <button type="button" class="xray-card-toggle" data-xray-toggle="t4b" aria-pressed="true">
+                  <span class="led"></span>X 光 <span data-xray-label>开</span>
+                </button>
+              </div>
+              <h3>跨文字区块字形欺骗</h3>
+              <div class="xray-box" data-xray-box="t4b">
+                Steg<span class="homo-chip xray-chip" tabindex="0" data-tip="视觉外观：a|实际码点：U+0430 · Cyrillic|西里尔字母“а”与拉丁“a”肉眼几乎同形|风险：IDN 国际化域名钓鱼 / 绕过关键词过滤">а</span>nogr<span class="homo-chip xray-chip" tabindex="0" data-tip="视觉外观：a|实际码点：U+0430 · Cyrillic|原字编码 0，替换为异体字编码 1">а</span>phy hides bit<span class="homo-chip xray-chip" tabindex="0" data-tip="视觉外观：s|实际码点：U+0455 · Cyrillic|西里尔字母“ѕ”伪装成拉丁“s”">ѕ</span>
+              </div>
+              <ul class="clean-list tight-list">
+                <li>利用 Latin 与 Cyrillic / Greek 同形字符对：保留原拉丁字母记 <code>0</code>，替换为异体字记 <code>1</code>。</li>
+                <li>依赖可映射字符（纯中文无此容量）；与 <strong>IDN 钓鱼域名</strong> 同源，可通过脚本检测或 NFKC 规范化拦截。</li>
+              </ul>
+              <div class="map-strip is-danger">
+                <span><b>a</b> → а (0430)</span>
+                <span><b>s</b> → ѕ (0455)</span>
+                <span><b>o</b> → о (043E)</span>
+                <span><b>υ</b> (03C5)</span>
+              </div>
+            </div>
+
+            <div class="card card-warn">
+              <div class="badge-row">
+                <span class="badge badge-warn">行尾空白（SNOW 风格）</span>
+                <span class="badge badge-warn">多 bit / 行</span>
+                <button type="button" class="xray-card-toggle" data-xray-toggle="t4c" aria-pressed="true">
+                  <span class="led"></span>X 光 <span data-xray-label>开</span>
+                </button>
+              </div>
+              <h3>排版渲染忽略的尾随空白</h3>
+              <div class="xray-box" data-xray-box="t4c">
+                - 行尾隐藏比特序列：<span class="ws-dot xray-only">··</span><span class="ws-tab xray-only">→</span><span class="ws-dot xray-only">·</span><span class="ws-tab xray-only">→</span><span class="ws-dot xray-only">···</span><br />
+                <span class="hex-inline">Hex: … E5 BA 8F <strong>20 20 09 20 09 20 20 20</strong></span>
+              </div>
+              <ul class="clean-list tight-list">
+                <li>在每行末尾追加空格 <code>0x20</code>（bit <code>0</code>）或制表符 <code>\t 0x09</code>（bit <code>1</code>），常见每行编码 1–8 bit。</li>
+                <li>HTML / Markdown 预览会折叠尾随空白，但极易被代码编辑器「自动清除行尾空格」或 <code>git diff</code> 破坏暴露。</li>
+              </ul>
+              <div class="map-strip is-warn">
+                <span><b>0x20</b> 空格 = 0</span>
+                <span><b>0x09</b> Tab = 1</span>
+                <span><b>抗清洗弱</b></span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <p><strong>文本隐写理论</strong>：前两种模态都有很厚的物理连续冗余，而纯文本是离散符号构成的，改错一个字意思就变了，所以文本隐写必须从<strong>字符编码</strong>和<strong>排版机制</strong>的缝隙里做文章。</p>
+            <p>第一类<strong>零宽字符</strong>，利用 Unicode 里四个渲染宽度为 0 的控制字符，两位一组地把比特塞进文字间隙。虽然屏幕宽度是 0，但 UTF-8 下每个都要占 3 个字节，因此文件体积和“字符数/字节数比值”会立刻露馅。</p>
+            <p>第二类<strong>同形字替换</strong>，借用了不同语言区块的视觉巧合——比如拉丁字母 a 和西里尔字母 а 长得几乎一模一样。大家可以试着关掉中间卡片右上角的 X 光开关，肉眼根本看不出破绽；再打开并把鼠标停在红底字母上，就能看到它的真实码点其实在西里尔区。这种手法也常见于安全领域的 IDN 国际化域名钓鱼攻击，防御上常依赖混合脚本检测或 NFKC 规范化。</p>
+            <p>第三类 <strong>SNOW 行尾空白</strong>，依靠 Markdown 或富文本忽略行尾空格与制表符的特性编码比特，但只要编辑器开了“保存时清理行尾空白”就会全军覆没。</p>
+            <p><strong>过渡</strong>：三大模态九种典型技术的理论机制已经全部展开，最后一页把它们拉到同一张坐标表里做横向对比。</p>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 11 · CROSS-MODALITY THEORY MATRIX & SUMMARY
+             ================================================================ -->
+        <section class="slide" data-section="全景对比" data-title="三大模态隐写与 CTF 取证全景矩阵">
+          <div class="slide-eyebrow">SYNTHESIS · CROSS-MODALITY STEGANOGRAPHY &amp; FORENSICS</div>
+          <h2 class="slide-title">三大模态隐写与 CTF 取证全景矩阵</h2>
+
+          <div class="lab-filter-row" data-anim="fade-up">
+            <span class="lab-filter-label">按模态聚焦</span>
+            <div class="seg" role="group" aria-label="按模态筛选技术">
+              <button type="button" class="seg-btn" data-tech-filter="all" aria-pressed="true">全部 9 项</button>
+              <button type="button" class="seg-btn" data-tech-filter="image">图像 3</button>
+              <button type="button" class="seg-btn" data-tech-filter="audio">音频 3</button>
+              <button type="button" class="seg-btn" data-tech-filter="text">文本 3</button>
+            </div>
+            <span class="lab-filter-note" data-tech-filter-note>全模态 · 9 项技术</span>
+          </div>
+
+          <table class="data-table" data-anim="fade-up" style="margin-bottom: 10px;">
+            <thead>
+              <tr>
+                <th>隐写技术</th>
+                <th>模态</th>
+                <th>嵌入域与载体冗余</th>
+                <th>典型容量</th>
+                <th>主要脆弱性</th>
+                <th>典型隐写分析 / 检测手段</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-modality="image">
+                <td><strong>图像空域 LSB</strong></td>
+                <td>图像</td>
+                <td>像素 RGB 最低 1–4 bit（HVS 亮度不敏感）</td>
+                <td>高</td>
+                <td>任何有损压缩 / 缩放 / 滤波</td>
+                <td>Bit 0–7 位平面、通道分离、差分放大、LSB 快速扫描</td>
+              </tr>
+              <tr data-modality="image">
+                <td><strong>PNG 自定义 Chunk</strong></td>
+                <td>图像</td>
+                <td>IDAT 之后、IEND 之前的私有辅助块 / 文本块</td>
+                <td>极高</td>
+                <td>图像编辑器重新编码另存</td>
+                <td>PNG 结构树、CRC 校验、<code>tEXt/zTXt</code> 文本提取</td>
+              </tr>
+              <tr data-modality="image">
+                <td><strong>PNG EOF 尾附</strong></td>
+                <td>图像</td>
+                <td><code>IEND</code> 结束块之后的尾部冗余字节</td>
+                <td>极高</td>
+                <td>重编码保存 / 网关长度截断</td>
+                <td>文件尾 Hex、<code>IEND</code> 偏移、内嵌文件签名扫描</td>
+              </tr>
+              <tr data-modality="audio">
+                <td><strong>WAV 时域 LSB</strong></td>
+                <td>音频</td>
+                <td>16-bit PCM 采样最低 1–2 bit（量化本底）</td>
+                <td>极高</td>
+                <td>MP3/AAC 有损转码、重采样</td>
+                <td>低位随机熵、静音段异常、Framed/Raw 与 PRNG 置乱尝试</td>
+              </tr>
+              <tr data-modality="audio">
+                <td><strong>STFT 语谱图文字</strong></td>
+                <td>音频</td>
+                <td>12–18 kHz 高频能量带（人耳高频不敏感）</td>
+                <td>中</td>
+                <td>低通滤波、高压缩比切除高频</td>
+                <td>STFT 对数能量语谱图、高频段放大与点阵 OCR</td>
+              </tr>
+              <tr data-modality="audio">
+                <td><strong>WAV 头尾 / 内嵌文件</strong></td>
+                <td>音频</td>
+                <td><code>RIFF/WAVE</code> 头、data 块尾与附加字节</td>
+                <td>高</td>
+                <td>重新编码 / 截断</td>
+                <td>魔术字节、尾 64 字节 Hex、strings、内嵌文件 carve</td>
+              </tr>
+              <tr data-modality="text">
+                <td><strong>零宽字符（ZWC）</strong></td>
+                <td>文本</td>
+                <td><code>U+200B/C/D/FEFF</code> 零渲染宽度码点</td>
+                <td>中</td>
+                <td>富文本清洗 / 平台强过滤控制符</td>
+                <td>X 光透视、字节数 vs 可见字符数比对、Hex 审计</td>
+              </tr>
+              <tr data-modality="text">
+                <td><strong>Unicode 同形字</strong></td>
+                <td>文本</td>
+                <td>拉丁字母 ↔ 西里尔 / 希腊同形字替换</td>
+                <td>低–中</td>
+                <td>脚本规范化 / 输入法替换</td>
+                <td>X 光透视红底标记、Unicode 码点与脚本检查</td>
+              </tr>
+              <tr data-modality="text">
+                <td><strong>行尾空白 SNOW</strong></td>
+                <td>文本</td>
+                <td>每行末尾空格 <code>0x20</code> / Tab <code>0x09</code></td>
+                <td>低–中</td>
+                <td>编辑器自动清除行尾空白</td>
+                <td>X 光透视 <code>· / →</code>、UTF-8 Hex、行尾字节审计</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="theory-strip" data-anim="fade-up" data-delay="1">
+            <div class="theory-pill-card">
+              <strong>1. 容量与鲁棒性天然对立</strong>
+              <span>空域 LSB 与结构层容量大但怕重编码；频谱图文字直观却怕低通滤波。没有全能的载体，只有场景权衡。</span>
+            </div>
+            <div class="theory-pill-card">
+              <strong>2. CTF 分析顺序比工具更重要</strong>
+              <span>先认魔术字节与文件尾，再 strings / carve，最后才看位平面、语谱图与 Hex；顺序错了会在错误层面浪费大量时间。</span>
+            </div>
+            <div class="theory-pill-card">
+              <strong>3. 工具是入口，不是边界</strong>
+              <span>StegLab 覆盖常见 LSB、PNG/JPEG 结构、语谱图与文本不可见字符；复杂 DCT/FFT 水印、伪加密 ZIP、二维码仍需专用工具。</span>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <p><strong>全局收束</strong>：最后一页把三大模态的九种代表性技术放在同一张矩阵里，方便建立完整的知识地图。上面提供按模态筛选按钮，讲完哪个分支就点一下高亮对比。</p>
+            <p>三条通用原则：第一，<strong>容量与鲁棒性天然对立</strong>，空域和结构层容量大但怕重新编码，频谱图文字直观但怕低通滤波。第二，<strong>CTF 分析顺序比工具本身更重要</strong>：先认文件、看文件尾与 strings，再做结构解析与内嵌文件提取，最后才进入位平面、语谱图和 Hex。</p>
+            <p>第三，<strong>工具是入口，不是边界</strong>。StegLab 覆盖的是最常见、最值得先试的一层；遇到复杂 DCT/FFT 水印、伪加密 ZIP、二维码或流量分析，要立刻切换到专用工具。谢谢大家！</p>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="deck-footer">
+        <div class="footer-hints">
+          <span><span class="kbd">←</span> <span class="kbd">→</span> 翻页</span>
+          <span><span class="kbd">S</span> 演讲者</span>
+          <span><span class="kbd">N</span> 逐字稿</span>
+          <span><span class="kbd">T</span> 主题</span>
+          <span><span class="kbd">O</span> 总览</span>
+          <span><span class="kbd">F</span> 全屏</span>
+        </div>
+        <div class="footer-right">
+          <div class="hud-actions">
+            <button type="button" class="hud-btn" data-ppt-action="prev" title="上一页">‹</button>
+            <button type="button" class="hud-btn" data-ppt-action="next" title="下一页">›</button>
+            <button type="button" class="hud-btn" data-ppt-action="overview" title="总览 (O)">总览</button>
+            <button type="button" class="hud-btn" data-ppt-action="notes" title="逐字稿抽屉 (N)">逐字稿</button>
+            <button type="button" class="hud-btn" data-ppt-action="presenter" title="演讲者窗口 (S)">演讲者</button>
+            <button type="button" class="hud-btn" data-ppt-action="theme" title="切换主题 (T)">主题</button>
+            <button type="button" class="hud-btn" data-ppt-action="fullscreen" title="全屏 (F)">全屏</button>
+          </div>
+          <span class="slide-number">01 / 11</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Overview Grid Overlay -->
+  <div class="overview-overlay" id="overview-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="幻灯片总览">
+    <div class="overview-head">
+      <div>
+        <div class="overview-kicker">DECK MAP · STEGANOGRAPHY THEORY</div>
+        <h2>幻灯片总览</h2>
+        <p class="overview-sub">
+          <span class="kbd">←</span><span class="kbd">→</span><span class="kbd">↑</span><span class="kbd">↓</span> 选择
+          · <span class="kbd">Enter</span> 打开
+          · <span class="kbd">1–9</span> 直达
+          · <span class="kbd">Esc</span> 关闭
+        </p>
+      </div>
+      <div class="overview-tools">
+        <label class="overview-search">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" placeholder="搜索标题 / 章节 / 关键词…" data-overview-search aria-label="搜索幻灯片" />
+        </label>
+        <span class="overview-count" data-overview-count>11 / 11</span>
+        <button type="button" class="hud-btn" data-ppt-action="close-overview">关闭 (Esc)</button>
+      </div>
+    </div>
+    <div class="overview-grid"></div>
+  </div>
+
+  <!-- Quick Notes Drawer -->
+  <div class="notes-drawer" id="notes-drawer" aria-hidden="true">
+    <div class="notes-drawer-head">
+      <span class="notes-slide-label">讲者逐字稿</span>
+      <button type="button" class="hud-btn" data-ppt-action="close-notes">收起 (N / Esc)</button>
+    </div>
+    <div class="notes-drawer-body"></div>
+    <div class="notes-drawer-foot">
+      <span data-notes-progress>01 / 11</span>
+      <span><span class="kbd">N</span> 收起 · <span class="kbd">←</span><span class="kbd">→</span> 翻页 · <span class="kbd">S</span> 演讲者</span>
+    </div>
+  </div>
+
+  <div class="toast" id="ppt-toast"></div>
+
+  <script src="../_engine/runtime.js"></script>
+  <script src="./demos.js"></script>
+</body>
+</html>

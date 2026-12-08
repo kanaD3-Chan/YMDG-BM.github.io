@@ -24,6 +24,10 @@ actions:
     icon: flag
     link: ./ctf/
 
+  - text: 幻灯片库
+    icon: chalkboard
+    link: ./slides/
+
 highlights:
   - header: 📚 学习笔记
     description: 记录日常学习的技术知识与心得
@@ -107,7 +111,7 @@ highlights:
       - title: 内容导航
         icon: compass
         details: 如何快速找到需要的内容
-        link: ./guide/#全站地图-六个核心领域
+        link: ./guide/#全站地图-七个核心领域
 
       - title: 搜索功能
         icon: material-symbols:search

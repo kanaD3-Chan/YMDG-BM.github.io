@@ -48,6 +48,13 @@ export const zhSidebar = sidebar({
       children: "structure",
     },
     {
+      text: "幻灯片",
+      icon: "chalkboard",
+      prefix: "slides/",
+      link: "slides/",
+      children: "structure",
+    },
+    {
       text: "除此之外...",
       icon: "eos-icons:miscellaneous",
       prefix: "misc/",

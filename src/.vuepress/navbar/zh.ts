@@ -6,6 +6,7 @@ export const zhNavbar = navbar([
   "/ctf/",
   "/articles/",
   "/study/",
+  "/slides/",
   "/misc/",
   { text: "友链", icon: "link", link: "/friends/" },
   {
