@@ -131,6 +131,30 @@ link: https://1uoshu.github.io/
 background: rgba(253, 186, 116, 0.15)
 ```
 
+```component VPCard
+title: 玫幽倩的小博客
+desc: 记录 CTF、电子取证与 Web 安全的学习随笔
+logo: https://mei-you-qian.github.io/img/fufu.png
+link: https://mei-you-qian.github.io/
+background: rgba(196, 181, 253, 0.15)
+```
+
+```component VPCard
+title: Zsm
+desc: CTF 密码手，记录 Crypto、渗透与开发折腾
+logo: https://www.zhuangsanmeng.xyz/_astro/zsm.b_3yiEHw_Z1e4Eq0.webp
+link: https://www.zhuangsanmeng.xyz/
+background: rgba(165, 243, 252, 0.15)
+```
+
+```component VPCard
+title: LilRan 的博客
+desc: 退役 CTFer 与软件开发者，今日启程 无畏向前
+logo: https://blog.xinshi.fun/assets/avatar.png
+link: https://blog.xinshi.fun/
+background: rgba(190, 242, 100, 0.15)
+```
+
 </div>
 
 <style>
