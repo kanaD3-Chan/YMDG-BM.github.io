@@ -1134,20 +1134,25 @@
 }
 
 /* --- Slide 1 · Cover polish --------------------------------------------- */
-.tpl-steglab .slide.is-cover::before {
-  content: "STEG";
+.tpl-steglab .cover-watermark {
   position: absolute;
-  right: 24px;
-  bottom: 52px;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tpl-steglab .cover-watermark span {
+  position: absolute;
+  right: -4px;
+  bottom: -34px;
   font-family: var(--font-heading);
-  font-size: 156px;
+  font-size: 248px;
   line-height: 1;
   font-weight: 800;
   letter-spacing: -0.05em;
   color: var(--text-1);
   opacity: 0.035;
-  pointer-events: none;
-  z-index: 0;
 }
 
 .tpl-steglab .slide.is-cover .cover-wrap {

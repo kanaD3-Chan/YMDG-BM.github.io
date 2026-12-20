@@ -342,6 +342,7 @@
       const pixels = new Uint8ClampedArray(carrier);
       const diff = new Uint8Array(PIXELS);
       let changed = 0;
+      let changedPixels = 0;
       for (let i = 0; i < TOTAL_BITS; i += 1) {
         const slot = order ? order[i] : i;
         const pixel = (slot / CHANNELS) | 0;
@@ -351,11 +352,12 @@
         const after = (before & 0xfe) | payloadBits[i];
         if (after !== before) {
           changed += 1;
+          if (!diff[pixel]) changedPixels += 1;
           diff[pixel] = 1;
         }
         pixels[offset] = after;
       }
-      return { pixels, diff, changed };
+      return { pixels, diff, changed, changedPixels };
     }
 
     const sequential = buildEmbedded(null);
@@ -447,7 +449,7 @@
     const modeEl = $("[data-lsb-mode-label]", root);
 
     if (psnrEl) psnrEl.textContent = `${psnr.toFixed(2)} dB`;
-    if (changedEl) changedEl.textContent = `${(sequential.changed / 1000).toFixed(1)}k`;
+    if (changedEl) changedEl.textContent = `${(sequential.changedPixels / 1000).toFixed(1)}k`;
     if (boundaryEl) boundaryEl.textContent = randomOn ? "全图分散" : `第 0–${boundaryRows - 1} 行`;
 
     function draw() {
