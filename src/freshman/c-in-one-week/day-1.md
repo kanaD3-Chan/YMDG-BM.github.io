@@ -1,6 +1,6 @@
 ---
 title: 第一天
-order: 1
+order: 2
 category:
   - 新生专区
   - C语言

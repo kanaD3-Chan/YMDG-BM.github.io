@@ -1,6 +1,6 @@
 ---
 title: 序章：写给零基础的你
-order: 0
+order: 1
 category:
   - 新生专区
   - C语言

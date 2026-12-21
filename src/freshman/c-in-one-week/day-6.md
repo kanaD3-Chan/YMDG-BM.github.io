@@ -1,6 +1,6 @@
 ---
 title: 第六天
-order: 6
+order: 7
 category:
   - 新生专区
   - C语言

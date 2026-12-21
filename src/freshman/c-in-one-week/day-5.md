@@ -1,6 +1,6 @@
 ---
 title: 第五天
-order: 5
+order: 6
 category:
   - 新生专区
   - C语言

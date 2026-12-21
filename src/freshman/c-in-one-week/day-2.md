@@ -1,6 +1,6 @@
 ---
 title: 第二天
-order: 2
+order: 3
 category:
   - 新生专区
   - C语言

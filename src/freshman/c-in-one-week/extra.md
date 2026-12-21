@@ -1,6 +1,6 @@
 ---
 title: Extra：猎奇抽象狗屎代码
-order: 8
+order: 9
 category:
   - 新生专区
   - C语言

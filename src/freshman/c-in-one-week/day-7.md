@@ -1,6 +1,6 @@
 ---
 title: 第七天
-order: 7
+order: 8
 category:
   - 新生专区
   - C语言
