@@ -11,6 +11,11 @@ bgImageStyle:
 heroText: KanaDE Notes
 tagline: 不止思考，要去感受
 actions:
+  - text: 新生专区
+    icon: mdi:school
+    link: ./freshman/
+    type: primary
+
   - text: 学习笔记
     icon: book
     link: ./study/
