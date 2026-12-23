@@ -25,13 +25,9 @@ actions:
     icon: mdi:github
     link: https://github.com/kanaD3-Chan/YMDG-BM.github.io
 
-  - text: CTF 分区
-    icon: flag
+  - text: Writeup 实战
+    icon: mdi:file-document-edit
     link: ./ctf/
-
-  - text: 幻灯片库
-    icon: chalkboard
-    link: ./slides/
 
 highlights:
   - header: 📚 学习笔记
@@ -81,31 +77,31 @@ highlights:
         details: 常见问题与解决方案
         link: ./operation/
 
-  - header: 🏴 CTF
-    description: 零基础入门手册与实战题解
+  - header: 🏴 Writeup
+    description: 赛题解析、出题笔记与团队实战记录
     image: /assets/image/flag-svgrepo-com.svg
     bgImage: /assets/bg/red.jpg
     bgImageDark: /assets/bg/red-dark.jpg
     features:
-      - title: 入门手册
-        icon: mdi:book-open-page-variant
-        details: 从零开始的六大方向系统教程
+      - title: 全部 Writeup
+        icon: mdi:file-document-edit
+        details: 赛题解析、出题笔记与团队经验沉淀
         link: ./ctf/
 
-      - title: Writeup
-        icon: mdi:file
-        details: 赛题解析与团队实战记录
-        link: ./ctf/writeup/
+      - title: SLsec 训练赛
+        icon: mdi:flag-variant
+        details: 实验室内部训练题解
+        link: ./ctf/SLsec Week1 Writeup.html
 
-      - title: 实验室
-        icon: solar:hourglass-broken
-        details: SLsec 实验室介绍与招新
-        link: ./ctf/about-lab.md
+      - title: 校赛与省赛
+        icon: mdi:trophy-outline
+        details: 蓝桥杯、御网杯等赛事题解
+        link: ./ctf/第九届御网杯部分wp.html
 
-      - title: 速查
-        icon: compass
-        details: 六类题型的速查卡片
-        link: ./wiki/ctf/
+      - title: 出题笔记
+        icon: mdi:flask-outline
+        details: 从 BadUSB 到 CrackMe 的出题过程
+        link: ./ctf/BadUSB出题过程.html
 
   - header: 🚀 快速开始
     description: 了解如何使用本Wiki
@@ -116,7 +112,7 @@ highlights:
       - title: 内容导航
         icon: compass
         details: 如何快速找到需要的内容
-        link: ./guide/#全站地图-七个核心领域
+        link: ./guide/#全站地图-五个核心领域
 
       - title: 搜索功能
         icon: material-symbols:search

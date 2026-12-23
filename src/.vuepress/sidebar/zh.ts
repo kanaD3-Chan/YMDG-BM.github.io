@@ -41,24 +41,10 @@ export const zhSidebar = sidebar({
       children: "structure",
     },
     {
-      text: "CTF",
-      icon: "flag",
+      text: "Writeup",
+      icon: "mdi:file-document-edit",
       prefix: "ctf/",
       link: "ctf/",
-      children: "structure",
-    },
-    {
-      text: "Wiki",
-      icon: "mdi:earth",
-      prefix: "wiki/",
-      link: "wiki/",
-      children: "structure",
-    },
-    {
-      text: "幻灯片",
-      icon: "chalkboard",
-      prefix: "slides/",
-      link: "slides/",
       children: "structure",
     },
     {
