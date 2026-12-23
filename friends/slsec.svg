@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SLsec 沙漏标志">
+  <rect width="64" height="64" rx="16" fill="#c96442"/>
+  <g fill="none" stroke="#faf9f5" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 14h26M19 50h26"/>
+    <path d="M23 14c0 11 9 14 9 18s-9 7-9 18M41 14c0 11-9 14-9 18s9 7 9 18"/>
+  </g>
+</svg>
