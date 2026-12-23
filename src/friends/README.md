@@ -28,6 +28,14 @@ background: rgba(253, 230, 138, 0.15) # 你想要的背景板颜色
 <div class="vp-card-container">
 
 ```component VPCard
+title: SLsec 实验室
+desc: 平顶山学院信息工程学院 SLsec 网络安全实验室 · 砺剑护盾，攻防兼备
+logo: /friends/slsec.svg
+link: https://slsec.top/
+background: rgba(201, 100, 66, 0.15)
+```
+
+```component VPCard
 title: Hurkin
 desc: 迎着阳光盛大逃亡
 logo: https://www.hurkin.top/wp-content/uploads/2025/02/%E5%8F%8B%E5%88%A9%E5%A5%88%E7%BB%AA1.jpg
