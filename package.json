@@ -5,12 +5,15 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "docs:build": "vuepress-vite build src",
-    "docs:clean-dev": "vuepress-vite dev src --clean-cache",
-    "docs:dev": "vuepress-vite dev src",
-    "docs:update-package": "pnpm dlx vp-update"
+    "docs:build": "node scripts/sync-fonts.mjs && vuepress-vite build src",
+    "docs:clean-dev": "node scripts/sync-fonts.mjs && vuepress-vite dev src --clean-cache",
+    "docs:dev": "node scripts/sync-fonts.mjs && vuepress-vite dev src",
+    "docs:update-package": "pnpm dlx vp-update",
+    "fonts:sync": "node scripts/sync-fonts.mjs"
   },
   "devDependencies": {
+    "@fontsource-variable/noto-serif-sc": "^5.3.2",
+    "@fontsource/lora": "^5.3.1",
     "@mathjax/src": "^4.1.1",
     "@vuepress/bundler-vite": "2.0.0-rc.26",
     "@vuepress/plugin-docsearch": "2.0.0-rc.122",

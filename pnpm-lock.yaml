@@ -8,6 +8,12 @@ importers:
 
   .:
     devDependencies:
+      '@fontsource-variable/noto-serif-sc':
+        specifier: ^5.3.2
+        version: 5.3.2
+      '@fontsource/lora':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@mathjax/src':
         specifier: ^4.1.1
         version: 4.1.1
@@ -320,6 +326,12 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/noto-serif-sc@5.3.2':
+    resolution: {integrity: sha512-lyLl4QZBve6DaVWpw6kyynjzpZibuStPnBZ8ZTS7DzayI0gTChcFk9LTI3X+ptfELSfHaSd5LMeGUsLZ+kZGIA==}
+
+  '@fontsource/lora@5.3.1':
+    resolution: {integrity: sha512-0hXt42iaD/kCVHxBi5Txxc09vHsaAvOAaaFkVNmEYRcrccfdbYyJjBts2A6HjTuD+2MkThQM3O7UVAoIBR3nXg==}
 
   '@jridgewell/sourcemap-codec@1.5.5':
     resolution: {integrity: sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og==}
@@ -2643,6 +2655,10 @@ snapshots:
 
   '@esbuild/win32-x64@0.25.12':
     optional: true
+
+  '@fontsource-variable/noto-serif-sc@5.3.2': {}
+
+  '@fontsource/lora@5.3.1': {}
 
   '@jridgewell/sourcemap-codec@1.5.5': {}
 

@@ -9,7 +9,7 @@ bgImageDark: /assets/bg/green-dark.png
 bgImageStyle:
   background-attachment: fixed
 heroText: KanaDE Notes
-tagline: 不止思考，要去感受
+tagline: '不止思考，<em>要去感受</em>'
 actions:
   - text: 学习笔记
     icon: book
@@ -25,7 +25,7 @@ actions:
     link: ./ctf/
 
 highlights:
-  - header: 📚 学习笔记
+  - header: '<span class="sl-eyebrow">Notes · 学习笔记</span>把走过的路，<em>记在纸上</em>。'
     description: 记录日常学习的技术知识与心得
     image: /assets/image/book-svgrepo-com.svg
     bgImage: /assets/bg/yellow.jpg
@@ -46,7 +46,7 @@ highlights:
         details: 持续更新的技术学习笔记
         link: ./study/
 
-  - header: 🖥️ 运维文档
+  - header: 运维文档
     description: 社团服务器管理与运维经验记录
     image: /assets/image/advanced.svg
     bgImage: /assets/bg/white.jpg
@@ -72,7 +72,7 @@ highlights:
         details: 常见问题与解决方案
         link: ./operation/
 
-  - header: 🏴 Writeup
+  - header: Writeup
     description: 赛题解析、出题笔记与团队实战记录
     image: /assets/image/flag-svgrepo-com.svg
     bgImage: /assets/bg/red.jpg
@@ -98,8 +98,8 @@ highlights:
         details: 从 BadUSB 到 CrackMe 的出题过程
         link: ./ctf/BadUSB出题过程.html
 
-  - header: 🚀 快速开始
-    description: 了解如何使用本Wiki
+  - header: '<span class="sl-eyebrow">Start here · 快速开始</span>第一次来？<em>从这里开始</em>。'
+    description: 了解如何使用本 Wiki
     image: /assets/image/compass-svgrepo-com.svg
     bgImage: /assets/bg/pink.jpg
     bgImageDark: /assets/bg/pink-dark.jpeg
@@ -114,64 +114,6 @@ highlights:
         details: 使用搜索快速定位信息
         link: ./guide/#_1-高效检索
 
-
 copyright: false
 footer: 使用 <a href="https://theme-hope.vuejs.press/zh/" target="_blank">VuePress Theme Hope</a> 主题 | MIT 协议, 版权所有 © 2026-至今 KanaDE
-
 ---
-
-<style>
-    /* 优化首页可阅读性 */
-    main.vp-project-home>*>*.light::after {
-        content: " ";
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        display: block;
-        background-color: #ffffff80;
-    }
-
-    main.vp-project-home>*>*.dark::after {
-        content: " ";
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        display: block;
-        background-color: #00000080;
-    }
-</style>
-
-<style>
-    /* 你这主页怎么还有个黑坨坨啊.jpg */
-    html[data-theme=dark] .vp-project-home img[src="/assets/image/compass-svgrepo-com.svg"] {
-        filter: invert(1);
-    }
-</style>
-
-<style>
-    /* 把主页的段落变大 */
-    main.vp-project-home>*:not([vp-content]) {
-        min-height: 100vh;
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-</style>
-
-<style>
-    /* 加上翻页效果 */
-    html {
-        scroll-snap-type: y mandatory;
-    }
-
-    main.vp-project-home>*:not([vp-content]) {
-        scroll-snap-align: center;
-        scroll-snap-stop: always;
-    }
-
-    main.vp-project-home ~ footer {
-        scroll-snap-align: end;
-        scroll-snap-stop: always;
-    }
-</style>

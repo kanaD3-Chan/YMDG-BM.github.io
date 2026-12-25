@@ -1,2 +1,15 @@
-// you can change config here
-$theme-color: #096dd9;
+// 主题色：Orange #d97757（Anthropic 主强调色）
+$theme-color: #d97757;
+
+// 标签 / 分类使用的强调色序列（橙、蓝、绿轮换）
+$colors: #d97757, #6a9bcc, #788c5d, #c46345, #8fb7da, #9cb089, #d97757, #6a9bcc, #788c5d;
+
+// 代码块配色：Light 纸面 + Dark 墨色
+$code-color: (
+  light: #3d3d3a,
+  dark: #e0ded5,
+);
+$code-bg-color: (
+  light: #faf9f5,
+  dark: #1f1e1c,
+);

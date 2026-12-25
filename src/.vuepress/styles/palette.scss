@@ -1,1 +1,84 @@
-// you can change colors here
+// =====================================================
+// SLsec 实验室调色板 —— Anthropic Brand Styling
+// Dark #141413 · Light #faf9f5 · Mid Gray #b0aea5 · Light Gray #e8e6dc
+// Accent: Orange #d97757 · Blue #6a9bcc · Green #788c5d
+// =====================================================
+
+// 背景：Light 纸面（浅色） / Dark 墨色（深色）
+$vp-c-bg: (
+  light: #faf9f5,
+  dark: #141413,
+);
+$vp-c-bg-alt: (
+  light: #f5f4ed,
+  dark: #1f1e1c,
+);
+$vp-c-bg-elv: (
+  light: #ffffff,
+  dark: #30302e,
+);
+$vp-c-bg-soft: (
+  light: #f5f4ed,
+  dark: #1f1e1c,
+);
+$vp-c-bg-elv-soft: (
+  light: #ffffff,
+  dark: #30302e,
+);
+
+// 文字：Dark #141413 / Light #faf9f5
+$vp-c-text: (
+  light: #141413,
+  dark: #faf9f5,
+);
+
+// 边框与分隔线：Light Gray #e8e6dc
+$vp-c-border: (
+  light: #d1cfc5,
+  dark: #4a4a46,
+);
+$vp-c-divider: (
+  light: #e8e6dc,
+  dark: #30302e,
+);
+$vp-c-shadow: (
+  light: rgb(20 20 19 / 10%),
+  dark: rgb(0 0 0 / 40%),
+);
+
+// 控件底色
+$vp-c-control: (
+  light: rgb(94 93 89 / 9%),
+  dark: rgb(176 174 165 / 10%),
+);
+$vp-c-control-hover: (
+  light: rgb(94 93 89 / 16%),
+  dark: rgb(176 174 165 / 17%),
+);
+$vp-c-control-disabled: (
+  light: #e8e6dc,
+  dark: #30302e,
+);
+
+// 强调色：Orange #d97757（主）/ Blue #6a9bcc（次）/ Green #788c5d（辅）
+$vp-c-accent: (
+  light: #b55536,
+  dark: #e08a6b,
+);
+$vp-c-accent-bg: (
+  light: #d97757,
+  dark: #d97757,
+);
+$vp-c-accent-hover: (
+  light: #b55536,
+  dark: #e08a6b,
+);
+$vp-c-accent-soft: (
+  light: #f7e9e2,
+  dark: rgb(217 119 87 / 17%),
+);
+
+// 字体：标题与正文统一使用衬线体 Lora（英文）/ 思源宋体 / 宋体（中文）
+$vp-font: '"Lora", "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif';
+$vp-font-heading: '"Lora", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif';
+$vp-font-mono: '"JetBrains Mono", "Cascadia Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace';
