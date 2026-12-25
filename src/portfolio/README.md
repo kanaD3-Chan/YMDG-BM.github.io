@@ -292,7 +292,7 @@ AI 已经能够完成越来越多过去需要人工投入大量时间的工作�
 
 <p align="center">Build things. Understand things. Keep questioning.</p>
 
-<p align="center">© 2026 KanaDE</p>
+<p align="center">© 2022-2026 KanaDE</p>
 
 <style>
     /* 调优maomao的显示样式 */

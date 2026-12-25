@@ -28,6 +28,8 @@ export default hopeTheme({
 
       footer: "KanaDE",
 
+      copyright: "Copyright © 2022-2026 KanaDE",
+
       displayFooter: true,
 
       // page meta
@@ -130,7 +132,7 @@ export default hopeTheme({
         title: "KanaDE Notes",
         link: "https://kanade-chan.top",
         description: "KanaDE的个人笔记存储站",
-        copyright: "© 2026 KanaDE",
+        copyright: "© 2022-2026 KanaDE",
       },
     },
 
